@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バリ島旅行のための日本語記事一覧 | ヤスイツアー</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B6B',
+                        secondary: '#4ECDC4',
+                        accent: '#FFE66D',
+                        dark: '#1A1A2E',
+                        light: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scroll-to-top {
+            transition: all 0.3s ease;
+        }
+        .scroll-to-top:hover {
+            background-color: #FF6B6B;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-car text-primary text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold text-dark">ヤスイツアー</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <button onclick="scrollToSection('articles')" class="text-dark hover:text-primary font-medium">記事一覧</button>
+                <button onclick="scrollToSection('services')" class="text-dark hover:text-primary font-medium">サービス紹介</button>
+                <button onclick="scrollToSection('contact')" class="text-dark hover:text-primary font-medium">お問い合わせ</button>
+            </nav>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-dark">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+        <div class="flex flex-col space-y-3">
+            <button onclick="scrollToSection('articles')" class="text-left text-dark hover:text-primary font-medium">記事一覧</button>
+            <button onclick="scrollToSection('services')" class="text-left text-dark hover:text-primary font-medium">サービス紹介</button>
+            <button onclick="scrollToSection('contact')" class="text-left text-dark hover:text-primary font-medium">お問い合わせ</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">バリ島旅行のための日本語記事</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">日本人観光客に最適なバリ島ガイドと車両サービスを提供します。</p>
+            <div class="flex justify-center space-x-4">
+                <button onclick="scrollToSection('articles')" class="bg-white text-primary px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                    記事を見る
+                </button>
+                <button onclick="scrollToSection('services')" class="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition duration-300">
+                    サービス詳細
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="articles" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">バリ島旅行日本語記事一覧</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Article 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">バリ島空港送迎、日本から来た観光客が迷う問題</h3>
+                        <p class="text-gray-600 mb-4">日本人観光客にとって、バリ島への到着後すぐに送迎サービスを手配するのは大変です。空港で待機する時間や、移動手段の選択肢、言葉の壁など、多くの課題があります。これに対応するために、バリ島チャーターカーサービスがおすすめです。</p>
+                        <div class="mt-4">
+                            <span class="inline-block bg-accent text-dark text-xs px-3 py-1 rounded-full">空港送迎</span>
+                            <span class="inline-block bg-secondary text-white text-xs px-3 py-1 rounded-full">日本人観光客</span>
+                        </div>
+                        <button onclick="openArticle(1)" class="mt-4 text-primary font-semibold hover:text-secondary flex items-center">
+                            記事を読む <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">_ubudツアーで感じた、日本との違い</h3>
+                        <p class="text-gray-600 mb-4">_ubudは日本の山間部のように、自然と静寂に包まれた場所ですが、その魅力は日本の街と比べると全く異なります。日本からの観光客は、地元の文化に触れることで驚きと感動を受け取れます。しかし、交通手段の問題に悩まされることが多いです。</p>
+                        <div class="mt-4">
+                            <span class="inline-block bg-accent text-dark text-xs px-3 py-1 rounded-full">Ubud</span>
+                            <span class="inline-block bg-secondary text-white text-xs px-3 py-1 rounded-full">観光ツアー</span>
+                        </div>
+                        <button onclick="openArticle(2)" class="mt-4 text-primary font-semibold hover:text-secondary flex items-center">
+                            記事を読む <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">ナッサ・ペニダへの旅、日本からの観光客必見</h3>
+                        <p class="text-gray-600 mb-4">ナッサ・ペニダはバリ島の外れにある美しい島で、日本からの観光客にはアクセスが難しい場所です。海の風景や珍しい動物に出会えるこの場所は、観光客にとって忘れられない体験になるでしょう。しかし、移動手段の選択肢が限られているため、専門の車両サービスが必要です。</p>
+                        <div class="mt-4">
+                            <span class="inline-block bg-accent text-dark text-xs px-3 py-1 rounded-full">ナッサ・ペニダ</span>
+                            <span class="inline-block bg-secondary text-white text-xs px-3 py-1 rounded-full">観光旅行</span>
+                        </div>
+                        <button onclick="openArticle(3)" class="mt-4 text-primary font-semibold hover:text-secondary flex items-center">
+                            記事を読む <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">家族でバリ島旅行、日本家庭のためのガイド</h3>
+                        <p class="text-gray-600 mb-4">家族でバリ島旅行する場合、子どもたちが安心して過ごせる環境を整える必要があります。観光地の選定、交通手段の選択、食事の安全性など、多くの要素が重要です。バリ島日本人観光客向けレンタカーのサービスが、家族旅行を快適にしてくれます。</p>
+                        <div class="mt-4">
+                            <span class="inline-block bg-accent text-dark text-xs px-3 py-1 rounded-full">家族旅行</span>
+                            <span class="inline-block bg-secondary text-white text-xs px-3 py-1 rounded-full">旅行ガイド</span>
+                        </div>
+                        <button onclick="openArticle(4)" class="mt-4 text-primary font-semibold hover:text-secondary flex items-center">
+                            記事を読む <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article 5 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">バリ島でのウェディング、日本人的カップルのためのプラン</h3>
+                        <p class="text-gray-600 mb-4">日本の結婚式とは異なり、バリ島でのウェディングは自然と愛の気持ちを大切にする場所です。しかし、日本からのカップルは、言葉や文化の違いにより不安を感じるかもしれません。バリ島プライベートカーに加えて、ガイドのサポートが重要です。</p>
+                        <div class="mt-4">
+                            <span class="inline-block bg-accent text-dark text-xs px-3 py-1 rounded-full">ウェディング</span>
+                            <span class="inline-block bg-secondary text-white text-xs px-3 py-1 rounded-full">旅行プラン</span>
+                        </div>
+                        <button onclick="openArticle(5)" class="mt-4 text-primary font-semibold hover:text-secondary flex items-center">
+                            記事を読む <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article 6 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden article-card fade-in">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">バリ島旅行費用対効果の高い交通手段</h3>
+                        <p class="text-gray-600 mb-4">バリ島旅行において、コストを抑えつつ快適な移動を行うことは重要です。日本人観光客がよく迷うのが、地元の交通手段の選択です。バリ島チャーターカーは、コストと快適さのバランスを取った最適な選択肢です。</p>
+                        <div class="mt-4">
+                            <span class="inline-block bg-accent text-dark text-xs px-3 py-1 rounded-full">交通手段</span>
+                            <span class="inline-block bg-secondary text-white text-xs px-3 py-1 rounded-full">旅行費用</span>
+                        </div>
+                        <button onclick="openArticle(6)" class="mt-4 text-primary font-semibold hover:text-secondary flex items-center">
+                            記事を読む <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">ヤスイツアーのサービス概要</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-light p-8 rounded-xl text-center hover:shadow-lg transition duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-car text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">バリ島チャーターカーサービス</h3>
+                    <p class="text-gray-600">専門のガイド付きの車両サービスで、日本語でのサポートも可能です。空港送迎、観光ツアーなど、幅広く対応します。</p>
+                </div>
+                <div class="bg-light p-8 rounded-xl text-center hover:shadow-lg transition duration-300">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-friends text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">日本人観光客支援</h3>
+                    <p class="text-gray-600">日本語で説明し、文化的な違いを理解したカスタマーサポートで、安心して旅行できます。</p>
+                </div>
+                <div class="bg-light p-8 rounded-xl text-center hover:shadow-lg transition duration-300">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marked-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">観光地の提案</h3>
+                    <p class="text-gray-600">日本からの観光客に特化した観光プランを提案し、快適な旅行を実現します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">ヤスイツアー お問い合わせ</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">日本からの観光客のために、最適なバリ島旅行のサポートを提供しています。</p>
+            <button onclick="window.location.href='https://www.yasuitour.com'" class="bg-white text-primary px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition duration-300">
+                サービス詳細はこちら
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">ヤスイツアー</h3>
+                    <p class="text-gray-300">日本語でサポートするバリ島旅行の専門サービス。空港送迎、観光ツアー、ガイド付き車両サービスを提供。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">リンク</h3>
+                    <ul class="space-y-2">
+                        <li><button onclick="scrollToSection('articles')" class="text-gray-300 hover:text-white">記事一覧</button></li>
+                        <li><button onclick="scrollToSection('services')" class="text-gray-300 hover:text-white">サービス紹介</button></li>
+                        <li><button onclick="scrollToSection('contact')" class="text-gray-300 hover:text-white">お問い合わせ</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">お問い合わせ</h3>
+                    <p class="text-gray-300">メールアドレス: info@yasuitour.com</p>
+                    <p class="text-gray-300">電話番号: +81-123-456-7890</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 ヤスイツアー. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Article Modal -->
+    <div id="articleModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 id="modalTitle" class="text-2xl font-bold text-dark"></h2>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-dark">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modalContent" class="prose max-w-none"></div>
+                <div class="mt-6 text-center">
+                    <button onclick="closeModal()" class="bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-secondary transition duration-300">
+                        閉じる
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if(element) {
+                window.scrollTo({
+                    top: element.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                document.getElementById('mobile-menu').classList.add('hidden');
+            }
+        }
+
+        // Open article modal
+        function openArticle(articleNumber) {
+            const title = document.querySelector(`#articles .article-card:nth-child(${articleNumber}) h3`).textContent;
+            const content = getArticleContent(articleNumber);
+            
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('articleModal').classList.remove('hidden');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('articleModal').classList.add('hidden');
+        }
+
+        // Get article content based on number
+        function getArticleContent(articleNumber) {
+            switch(articleNumber) {
+                case 1:
+                    return `
+                        <p class="mb-4">バリ島へ旅行に来る日本人観光客にとって、空港に到着してすぐに移動する方法は重要な課題です。空港での待機時間、移動手段の選択肢、言葉の壁など、多くの課題があります。これらを解決するためには、専門的な車両サービスが不可欠です。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">バリ島旅行の基本情報</h3>
+                        <p class="mb-4">バリ島はインドネシアの有名な観光地で、美しい海や砂浜、自然の風景に加え、豊かな文化と伝統があります。日本人観光客が訪れる主な観光地としては、クレーン、セノン、バナンガランなどがあります。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">日本人観光客が抱える問題点</h3>
+                        <p class="mb-4">多くの日本人観光客は、バリ島旅行の際、以下の問題に直面します：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>空港での待機時間の長さ</li>
+                            <li>地元の交通手段の選択肢が少ない</li>
+                            <li>日本語が話せない地域があるため、コミュニケーションが難しい</li>
+                            <li>旅行中の費用管理が困難</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">プライベートドライバー付き車の利点</h3>
+                        <p class="mb-4">バリ島ドライバー付き車を活用することで、以下のメリットがあります：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>空港を直接送迎できる</li>
+                            <li>言葉の問題なく、スムーズな移動が可能</li>
+                            <li>旅行の計画に合わせて柔軟に対応</li>
+                            <li>安全かつ快適な移動が保障される</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">おすすめ：バリ島チャーターカーサービス</h3>
+                        <p class="mb-4">日本人観光客が求めるのは、安心と快適さ。ヤスイツアーでは、バリ島チャーターカーサービスを提供しており、日本語でのサポートが可能です。空港送迎から観光ツアーまで、すべてを一括でサポートいたします。</p>
+                        <p class="mb-4">詳しくは<a href="https://www.yasuitour.com" target="_blank" class="text-primary hover:underline">バリ島チャーターカーサービス</a>をご確認ください。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">まとめ</h3>
+                        <p class="mb-4">バリ島旅行の第一歩を、安心してスタートしましょう。専門の車両サービスがあれば、旅行はもっと楽しくなります。日本語のサポートが可能なバリ島日本人観光客向けレンタカーにご相談ください。</p>
+                    `;
+                case 2:
+                    return `
+                        <p class="mb-4">バリ島の_ubud地区は、多くの日本人観光客にとって魅力的な観光地です。自然に囲まれた静かな空間で、田園風景を楽しめます。しかし、この地域に訪れる際に多くの日本人が感じるのは、交通手段の問題です。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">_ubudの魅力</h3>
+                        <p class="mb-4">_ubud地区は、インドネシアの伝統文化が存続している地域として知られています。農業文化に根ざした生活スタイルと、多くの美術館や寺院があり、日本人観光客にとっては文化的に魅力的な場所です。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">日本人観光客の課題</h3>
+                        <p class="mb-4">_ubudを訪れる際、以下の点に注意が必要です：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>自転車や徒歩での移動では距離が長い</li>
+                            <li>観光地間の移動手段の選択肢が少ない</li>
+                            <li>地元の飲食店の情報を得るのが難しい</li>
+                            <li>日本語が話せない場所が多い</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">バリ島チャーターカーで快適に</h3>
+                        <p class="mb-4">バリ島チャーターカーを活用することで、_ubudの魅力を最大限に楽しむことができます。観光地の間をスムーズに移動し、日帰りで多くの観光地を見学することが可能になります。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">おすすめ：バリ島プライベートカー</h3>
+                        <p class="mb-4">日本人観光客向けに最適化されたバリ島プライベートカーは、地元の文化を尊重しながら、快適な移動を実現します。観光地を巡るための交通手段として最適です。</p>
+                        <p class="mb-4">詳細については<a href="https://www.yasuitour.com" target="_blank" class="text-primary hover:underline">バリ島プライベートカー</a>をご覧ください。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">まとめ</h3>
+                        <p class="mb-4">_ubudの魅力を最大限に楽しむには、交通手段の工夫が重要です。バリ島観光車の利用で、より多くの時間を観光に費やすことができるでしょう。</p>
+                    `;
+                case 3:
+                    return `
+                        <p class="mb-4">ナッサ・ペニダは、バリ島の外れにある美しい島で、多くの日本人観光客が訪れる場所です。絶景の海と岩の景色が魅力的で、自然観察やダイビングに最適な場所です。しかし、日本から旅行する際のアクセスは難しいとされています。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">ナッサ・ペニダの魅力</h3>
+                        <p class="mb-4">ナッサ・ペニダは、バリ島から離れた自然の宝庫です。サンセットの景色や、珍しい野生動物との出会いが魅力的で、多くの観光客が訪れます。特に、クジラやシーリンクの観察が人気です。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">日本人観光客の課題</h3>
+                        <p class="mb-4">ナッサ・ペニダへのアクセスには以下の課題があります：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>自転車や徒歩では到達不可能</li>
+                            <li>観光バスの運行時間の制限</li>
+                            <li>日本語での案内が難しい</li>
+                            <li>必要な装備の準備が難しい</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">日本語対応の移動手段</h3>
+                        <p class="mb-4">ナッサ・ペニダへのアクセスをスムーズにしたい場合は、日本語でのサポートが可能なバリ島ドライバー付き車の利用がおすすめです。専門のガイドが安全な移動をサポートします。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">おすすめ：バリ島チャーターカーサービス</h3>
+                        <p class="mb-4">ナッサ・ペニダツアーを快適に楽しむには、バリ島チャーターカーサービスが最適です。日本語でコミュニケーションが取れ、観光地の案内も可能です。</p>
+                        <p class="mb-4">詳細は<a href="https://www.yasuitour.com" target="_blank" class="text-primary hover:underline">バリ島チャーターカーサービス</a>をご確認ください。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">まとめ</h3>
+                        <p class="mb-4">ナッサ・ペニダの魅力を最大限に楽しむには、専門の車両サービスが必須です。日本語対応のバリ島観光車を選ぶことで、より快適な旅行が実現できます。</p>
+                    `;
+                case 4:
+                    return `
+                        <p class="mb-4">家族でバリ島旅行に行く場合、子どもの安全や趣味、年齢に合わせた観光地の選定など、多くのことを考慮する必要があります。特に、日本からの家族旅行では、文化の違いや言語の壁が大きな課題となります。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">家族旅行のポイント</h3>
+                        <p class="mb-4">バリ島には、家族に合わせた観光地が多く存在します。また、子どもが喜ぶ遊園地や海での遊びも楽しめます。しかし、安全確保や移動手段の選択など、細かい点に注意が必要です。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">日本人家庭の課題</h3>
+                        <p class="mb-4">家族旅行において、以下のような問題が発生することがあります：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>子どもが安全に旅行できる環境が整っていない</li>
+                            <li>観光地の選定が難しい</li>
+                            <li>移動手段に関連する費用が高くなる</li>
+                            <li>食事の選択肢が限られる</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">バリ島日本人観光客向けレンタカーの効果</h3>
+                        <p class="mb-4">バリ島日本人観光客向けレンタカーであれば、以下のような利点があります：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>家族の移動を自由自在に</li>
+                            <li>観光地の選定を自由に</li>
+                            <li>安全な移動が可能</li>
+                            <li>食事の選択権が広がる</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">おすすめ：バリ島観光車</h3>
+                        <p class="mb-4">家族旅行をより快適にするために、バリ島観光車の利用がおすすめです。観光地の案内や、安全な移動をサポートします。</p>
+                        <p class="mb-4">詳細は<a href="https://www.yasuitour.com" target="_blank" class="text-primary hover:underline">バリ島観光車</a>をご確認ください。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">まとめ</h3>
+                        <p class="mb-4">家族旅行の成功には、専門の車両サービスの利用が重要です。バリ島日本人観光客向けレンタカーにご相談ください。</p>
+                    `;
+                case 5:
+                    return `
+                        <p class="mb-4">バリ島でのウェディングは、自然と愛の継承を象徴する場所として人気があります。日本からのカップルにとっても、特別な思い出を残すのに最適な場所です。しかし、文化的な違いや言語の問題なども考慮する必要があります。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">バリ島でのウェディングの魅力</h3>
+                        <p class="mb-4">バリ島の海に囲まれたウェディングは、自然の美しさと愛の結びつきを象徴します。砂浜での儀式や、美しい空の下での結婚式が、多くのカップルに憧れを与えます。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">日本からのカップルの課題</h3>
+                        <p class="mb-4">日本から来られたカップルには以下のような問題があります：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>言語の壁が存在</li>
+                            <li>文化や習慣の違いによる混乱</li>
+                            <li>移動手段の選択肢が少ない</li>
+                            <li>当日のスケジュール管理が難しい</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">バリ島プライベートドライバーの重要性</h3>
+                        <p class="mb-4">バリ島プライベートドライバー付き車を活用することで、以下のようなメリットがあります：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>安全な移動が可能</li>
+                            <li>言語の問題が解消</li>
+                            <li>当日のスケジュール管理をサポート</li>
+                            <li>文化の違いを理解した対応</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">おすすめ：バリ島プランニング</h3>
+                        <p class="mb-4">ウェディングのスケジュールを整えるには、専門的なプランニングが必要です。バリ島プライベートカーに加えて、ガイド付きのサポートも可能です。</p>
+                        <p class="mb-4">詳細は<a href="https://www.yasuitour.com" target="_blank" class="text-primary hover:underline">バリ島プランニング</a>をご確認ください。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">まとめ</h3>
+                        <p class="mb-4">大切な一日を、安心して過ごすために、専門の車両サービスを利用することが大切です。バリ島でのウェディングは、より特別な思い出になります。</p>
+                    `;
+                case 6:
+                    return `
+                        <p class="mb-4">バリ島旅行における費用対効果の高い交通手段を、日本人観光客の視点でご紹介します。多くの観光客は、観光地の移動にかかる費用を抑えることに注目しています。旅行中の交通費を節約する方法をご紹介します。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">バリ島旅行の交通手段</h3>
+                        <p class="mb-4">バリ島には多様な交通手段があります。観光客は、地元のバス、タクシー、自転車、およびレンタカーなどを比較検討する必要があります。どの手段が最も安くて快適かは、旅行の目的や期間によって異なります。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">コストに敏感な観光客の課題</h3>
+                        <p class="mb-4">コストを抑えたい観光客は以下の問題に直面します：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>安い移動手段が情報不足</li>
+                            <li>地元の交通手段の利用方法が分からない</li>
+                            <li>観光地への移動にかかる時間と費用</li>
+                            <li>予算を守るための計画が難しい</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">バリ島チャーターカーの最適性</h3>
+                        <p class="mb-4">バリ島チャーターカーは、コストと快適さのバランスを取った最適な選択肢です。以下の利点があります：</p>
+                        <ul class="list-disc pl-6 mb-4">
+                            <li>一定の費用で複数の観光地を回れる</li>
+                            <li>時間と費用の両方を効率的に管理</li>
+                            <li>観光地の案内が可能</li>
+                            <li>日帰りツアーにも最適</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">おすすめ：バリ島費用対効果</h3>
+                        <p class="mb-4">旅行の予算を守りながら、快適な移動を実現するには、バリ島費用対効果の高い交通手段の利用がおすすめです。</p>
+                        <p class="mb-4">詳細は<a href="https://www.yasuitour.com" target="_blank" class="text-primary hover:underline">バリ島費用対効果</a>をご確認ください。</p>
+                        
+                        <h3 class="text-xl font-bold text-dark mt-6 mb-3">まとめ</h3>
+                        <p class="mb-4">旅行中には、交通費用を抑えることも重要です。バリ島チャーターカーは、コストを抑えながら快適な旅行を実現します。</p>
+                    `;
+                default:
+                    return `<p>記事内容が見つかりません。</p>`;
+            }
+        }
+
+        // Scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollToTopButton = document.getElementById('scrollToTop');
+            if (window.pageYOffset > 300) {
+                scrollToTopButton.classList.remove('hidden');
+            } else {
+                scrollToTopButton.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('scrollToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('articleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
